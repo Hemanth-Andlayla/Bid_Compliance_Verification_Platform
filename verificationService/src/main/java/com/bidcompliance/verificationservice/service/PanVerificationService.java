@@ -51,20 +51,25 @@ public class PanVerificationService {
         String extractedName = normalizeText(request.getName());
         String storedName = normalizeText(record.getName());
 
+        String extractedPanNo=normalizeText(request.getPan());
+        String storedPanNo=normalizeText(record.getPan());
+
         Map<String, Object> verifiedData = Map.of(
                 "pan", record.getPan(),
                 "name", record.getName()
         );
 
-        if (!extractedName.equals(storedName)) {
+        if (!extractedName.equals(storedName) && !extractedPanNo.equals(storedPanNo)) {
 
             return new VerificationResponseDto(
                     false,
                     "FAIL",
-                    "Name does not match the verification record.",
+                    "Name or Pan Number does not match the verification record.",
                     verifiedData
             );
         }
+
+
 
         return new VerificationResponseDto(
                 true,

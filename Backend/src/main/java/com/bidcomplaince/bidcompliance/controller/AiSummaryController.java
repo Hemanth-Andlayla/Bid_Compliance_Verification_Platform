@@ -1,5 +1,4 @@
 package com.bidcomplaince.bidcompliance.controller;
-
 import com.bidcomplaince.bidcompliance.dto.ai.AiSummaryResponseDto;
 import com.bidcomplaince.bidcompliance.service.AiAnalysisService;
 import lombok.RequiredArgsConstructor;
